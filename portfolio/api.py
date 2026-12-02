@@ -1,10 +1,20 @@
 from rest_framework import filters, viewsets, permissions, generics
 from .models import Categoria, Tecnologia, Proyecto
 from .serializers import CategoriaSerializer, TecnologiaSerializer, ProyectoSerializer, RegistroSerializer, UsuarioSerializer
+from .pagination import PaginacionEstandar
 
 class CategoriaViewSet(viewsets.ModelViewSet):
     queryset = Categoria.objects.order_by("nombre")
     serializer_class = CategoriaSerializer
+    pagination_class = PaginacionEstandar
+    filter_backends = [
+        filters.SearchFilter,
+        filters.OrderingFilter
+    ]
+    search_fields = ['nombre']
+    ordering_fields = ['nombre', 'id']
+    ordering = ['nombre']
+
 
 class TecnologiaViewSet(viewsets.ModelViewSet):
     queryset = Tecnologia.objects.order_by("nombre")
